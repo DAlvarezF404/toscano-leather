@@ -1,4 +1,3 @@
-document.querySelectorAll('.ct-photo').forEach((p)=>{const s=document.createElement('span');s.className='ct-ver';s.setAttribute('aria-hidden','true');s.textContent='Ver';p.appendChild(s);});
 /* =====================================================================
    CATÁLOGO – movimiento extra (sin librerías)
    - Parallax suave de cada foto dentro de su marco al hacer scroll
@@ -9,6 +8,8 @@ document.querySelectorAll('.ct-photo').forEach((p)=>{const s=document.createElem
   'use strict';
   const root = document.querySelector('[data-cat]');
   if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // El parallax y el cursor se reservan para mouse; en táctil el scroll queda ligero.
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   const tiles = Array.from(root.querySelectorAll('.ct'));
 

@@ -22,6 +22,7 @@
   clip-path: inset(0 0 0 100%); opacity: 0; transform: translateX(14px);
   transition: clip-path .7s var(--ease), opacity .4s, transform .7s var(--ease);
 }
+.js .chat-btn { animation: none; }
 .cl-top { font-family: var(--fuente-titulo); font-style: italic; font-size: .95rem; line-height: 1; color: var(--oro-claro); }
 .cl-main { font-size: .64rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
 .wa-flotante:hover .chat-label, .wa-flotante:focus-visible .chat-label, .wa-flotante.is-hint .chat-label { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
@@ -96,4 +97,41 @@
 @media (prefers-reduced-motion: reduce) {
   .chat-ring, .cb-dot, .cb-spark, .chat-on::after, .js .chat-btn, .wa-flotante.is-press .chat-ripple, .wa-flotante.is-pop .chat-ico { animation: none !important; }
   .chat-label, .chat-btn, .chat-btn::before, .chat-ico { transition-duration: .01s !important; }
+}
+
+/* Botón minimalista: conserva el acceso al chat y elimina los adornos animados. */
+.wa-flotante { --size: 54px; gap: .7rem; }
+.chat-btn {
+  background: #2b1409;
+  box-shadow: inset 0 0 0 1px rgba(196, 144, 47, .48), 0 5px 16px rgba(0, 0, 0, .28);
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.chat-btn::before, .chat-ring, .chat-on, .chat-on::after, .cb-spark, .chat-ripple { display: none; }
+.chat-ico { width: 25px; height: 25px; transition: none; }
+.cb-dot { animation: none; }
+.wa-flotante:hover .chat-btn, .wa-flotante:focus-visible .chat-btn {
+  color: var(--oro-claro); background: #382012; transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px var(--oro-claro), 0 8px 18px rgba(0, 0, 0, .32);
+}
+.wa-flotante:hover .chat-ico, .wa-flotante:focus-visible .chat-ico { transform: none; }
+.wa-flotante:hover .cb-dot, .wa-flotante:focus-visible .cb-dot { animation: none; }
+.chat-label {
+  gap: .15rem; padding: .55rem .85rem; border-radius: 2px;
+  background: rgba(34, 15, 7, .96); box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  clip-path: inset(0); opacity: 0; transform: translateX(6px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.wa-flotante:hover .chat-label, .wa-flotante:focus-visible .chat-label { opacity: 1; transform: none; }
+.cl-top { font-size: .82rem; }
+.cl-main { font-size: .58rem; letter-spacing: .16em; }
+.wa-flotante.is-hint .chat-label { opacity: 0; transform: translateX(6px); }
+.chat-btn:active, .wa-flotante:active .chat-btn { transform: scale(.96); transition-duration: .1s; }
+.wa-flotante.is-pop .chat-ico { animation: none; }
+@media (max-width: 760px) { .wa-flotante { --size: 50px; } }
+@media (hover: none) {
+  .wa-flotante:hover .chat-label { opacity: 0; transform: translateX(6px); }
+  .wa-flotante:hover .chat-btn { color: var(--crema); background: #2b1409; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-flotante, .chat-label, .chat-btn { transition: none !important; }
 }

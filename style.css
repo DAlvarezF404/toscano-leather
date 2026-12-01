@@ -103,7 +103,7 @@ a  { color: inherit; }
 /* rombo de cuero entre cada mensaje */
 .cf-sep { flex: none; width: 8px; height: 8px; margin-inline: clamp(1.6rem, 3.4vw, 3.4rem); transform: rotate(45deg); background: var(--oro-claro); opacity: .7; }
 @keyframes cf-marcha { to { transform: translate3d(-50%, 0, 0); } }
-@media (max-width: 600px) { .cf-pista { padding-block: 1.9rem; } }
+@media (max-width: 600px) { .cf-pista { padding-block: 1.9rem; animation-duration: 58s; } }
 @media (prefers-reduced-motion: reduce) {
   .cf-pista { animation: none; width: auto; flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
   .cf-grupo[aria-hidden="true"] { display: none; }

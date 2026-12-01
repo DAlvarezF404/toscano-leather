@@ -30,31 +30,12 @@
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Cargando Toscano Leather" aria-live="polite">
-    <i class="ld-panel ld-top"></i><i class="ld-panel ld-bot"></i>
     <div class="ld-center">
-      <div class="ld-stage">
-        <!-- anillo de puntadas doradas: se "cose" a medida que avanza la carga -->
-        <svg class="ld-ring" viewBox="0 0 200 200" aria-hidden="true">
-          <defs>
-            <mask id="ld-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="220">
-              <path class="ld-mk" data-ld-draw pathLength="100" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
-            </mask>
-          </defs>
-          <circle class="ld-track" cx="100" cy="100" r="96"/>
-          <path class="ld-arc" data-ld-draw pathLength="100" d="M100 4a96 96 0 1 1 0 192a96 96 0 1 1 0-192"/>
-          <path class="ld-dots ld-dots-dim" pathLength="120" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
-          <path class="ld-dots ld-dots-lit" pathLength="120" mask="url(#ld-mask)" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
-        </svg>
-        <span class="ld-needle" aria-hidden="true"><i></i></span>
-        <div class="ld-logo">
-          <div class="ld-mark">
-            <img class="ld-ghost" src="img/logo-toscano.png" alt="" width="686" height="555">
-            <img class="ld-fill" src="img/logo-toscano.png" alt="" width="686" height="555">
-            <img class="ld-glint" src="img/logo-toscano.png" alt="" width="686" height="555">
-          </div>
-        </div>
+      <div class="ld-mark">
+        <img src="img/logo-toscano.png" alt="" width="686" height="555" fetchpriority="high">
       </div>
-      <p class="ld-num" aria-hidden="true"><b>000</b></p>
+      <p class="ld-caption">Preparando tu experiencia</p>
+      <div class="ld-progress" aria-hidden="true"><span></span></div>
     </div>
   </div>
 

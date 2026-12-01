@@ -161,11 +161,11 @@
     out.push(anim($('.s-enter', s), [
       { opacity: 1, filter: 'blur(0px)', transform: REPOSO },
       { opacity: 0, filter: 'blur(16px)', transform: `${P} translate3d(${-dir * 30}%,0,160px) rotateY(${dir * 42}deg) scale(1.18)` },
-    ], { duration: 650, easing: EASE_IN, fill: 'forwards' }));
+    ], { duration: 520, easing: EASE_IN, fill: 'forwards' }));
     out.push(anim($('.s-num .txt', s), [
       { opacity: 1, transform: 'translateY(0)' },
       { opacity: 0, transform: 'translateY(-7%)' },
-    ], { duration: 500, easing: 'ease-in', fill: 'forwards' }));
+    ], { duration: 300, easing: 'ease-in', fill: 'forwards' }));
     return out;
   }
 
@@ -260,7 +260,8 @@
 
     const wp = wipe(to, dir, ox, oy);
     const outs = playOut(from, dir);
-    const ins = playIn(to, 260);
+    // Deja que el modelo anterior despeje la escena antes de revelar el siguiente.
+    const ins = playIn(to, 560);
     anim(scene, [{ transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 1500, easing: EASE_OUT });
 
     textOut();
@@ -276,6 +277,7 @@
       bgs[from].classList.remove('is-active');
       bgs[to].style.zIndex = '';
       sOut.classList.remove('is-active');
+      sOut.style.zIndex = '';
       sOut.setAttribute('aria-hidden', 'true');
      
       sOut.getAnimations({ subtree: true }).forEach((a) => a.cancel());
@@ -300,18 +302,35 @@
   hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) { focusP = false; syncPause(); } });
 
   /* ------------------------- Gestos y cursor ------------------------- */
-  let mx = 0, my = 0, px = 0, py = 0, hov = 0, hovT = 0;
+  let mx = 0, my = 0, hovT = 0;
   let down = null, moved = false;
+  const pointerEffects = matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce;
+  let pointerRaf = 0;
+
+  function updatePointerEffects() {
+    pointerRaf = 0;
+    const s = slides[cur];
+    s._tilt.style.transform = `perspective(1100px) rotateY(${(mx * 18).toFixed(2)}deg) rotateX(${(-my * 10).toFixed(2)}deg) scale(${(1 + hovT * 0.05).toFixed(3)})`;
+    s.style.setProperty('--px', mx.toFixed(3));
+    s.style.setProperty('--py', my.toFixed(3));
+    s.style.setProperty('--hov', hovT.toFixed(3));
+  }
+
+  function schedulePointerEffects() {
+    if (pointerEffects && inView && !document.hidden && !pointerRaf) pointerRaf = requestAnimationFrame(updatePointerEffects);
+  }
 
   stage.addEventListener('pointerleave', (e) => {
     mx = my = 0; hovT = 0;
+    schedulePointerEffects();
   });
   stage.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
+    if (!pointerEffects || e.pointerType === 'touch') return;
     const r = stage.getBoundingClientRect();
     mx = ((e.clientX - r.left) / r.width) * 2 - 1;
     my = ((e.clientY - r.top) / r.height) * 2 - 1;
     hovT = e.target.closest && e.target.closest('.shoe-box') ? 1 : 0;
+    schedulePointerEffects();
   });
 
   stage.addEventListener('pointerdown', (e) => {
@@ -344,32 +363,17 @@
     });
   }
 
-  /* ------------------------- Bucle: inclinación 3D y parallax ------------------------- */
-  let raf = 0;
-  function frame(t) {
-    px += (mx - px) * 0.06;
-    py += (my - py) * 0.06;
-    hov += (hovT - hov) * 0.1;
-    const s = slides[cur];
-    if (!reduce) {
-      const yaw = px * 18 + Math.sin(t / 1900) * 5;
-      const pitch = -py * 10 + Math.sin(t / 2400) * 2;
-      s._tilt.style.transform = `perspective(1100px) rotateY(${yaw.toFixed(2)}deg) rotateX(${pitch.toFixed(2)}deg) scale(${(1 + hov * 0.05).toFixed(3)})`;
-      s.style.setProperty('--px', px.toFixed(3));
-      s.style.setProperty('--py', py.toFixed(3));
-    }
-    s.style.setProperty('--hov', hov.toFixed(3));
-    raf = requestAnimationFrame(frame);
-  }
-  const startLoop = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const stopLoop = () => { cancelAnimationFrame(raf); raf = 0; };
-
+  /* Los efectos del cursor se actualizan solo cuando se mueve el mouse. */
   new IntersectionObserver(([en]) => {
     inView = en.isIntersecting;
-    inView ? startLoop() : stopLoop();
+    if (!inView && pointerRaf) { cancelAnimationFrame(pointerRaf); pointerRaf = 0; }
     syncPause();
   }, { threshold: 0.15 }).observe(stage);
-  document.addEventListener('visibilitychange', () => { document.hidden ? stopLoop() : (inView && startLoop()); syncPause(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && pointerRaf) { cancelAnimationFrame(pointerRaf); pointerRaf = 0; }
+    else schedulePointerEffects();
+    syncPause();
+  });
 
   /* ------------------------- Entrada inicial ------------------------- */
   function intro() {
@@ -394,7 +398,6 @@
   fillText(0);
   el.tMain.textContent = ''; el.tSub.textContent = '';
   syncPause();
-  startLoop();
   const first = $('img', slides[0]);
   Promise.race([
     first && first.decode ? first.decode().catch(() => {}) : Promise.resolve(),

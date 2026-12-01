@@ -209,3 +209,9 @@ a.cl-v:hover, a.cl-v:focus-visible { color: var(--oro-claro); font-style: italic
 .nb.is-active .nb-ico { transform: translateY(-6px) rotate(-6deg) scale(1.08); color: var(--oro-claro); }
 .con-lista li.is-active::after { transform: scaleX(1); }
 .con-lista li.is-active a.cl-v { color: var(--oro-claro); font-style: italic; transform: translateX(10px); }
+
+/* En táctil, los estados al desplazarse no mantienen animaciones decorativas. */
+@media (hover: none), (pointer: coarse) {
+  .pv.is-active .pv-shoe { animation: none; }
+  .nb.is-active .nb-ico { transform: none; }
+}

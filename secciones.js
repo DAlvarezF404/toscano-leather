@@ -68,9 +68,17 @@
     let tick = false;
     const update = () => {
       tick = false;
+      if (!touch.matches) {
+        groups.forEach((g) => g.list.forEach((c) => c.classList.remove('is-active')));
+        return;
+      }
       const vh = innerHeight, mid = vh / 2;
       groups.forEach((g) => {
-        if (!touch.matches) { g.list.forEach((c) => c.classList.remove('is-active')); return; }
+        const bounds = g.el.getBoundingClientRect();
+        if (bounds.bottom < -100 || bounds.top > vh + 100) {
+          g.list.forEach((c) => c.classList.remove('is-active'));
+          return;
+        }
         const info = g.list.map((c) => { const r = c.getBoundingClientRect(); const cy = r.top + r.height / 2; return { c, cy, d: Math.abs(cy - mid), vis: r.bottom > 0 && r.top < vh }; });
         const cand = info.filter((i) => i.vis && i.d < vh * 0.3);
         const best = cand.length ? cand.reduce((a, b) => (a.d <= b.d ? a : b)) : null;

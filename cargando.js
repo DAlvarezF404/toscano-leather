@@ -1,6 +1,4 @@
-/* Pantalla de carga: el anillo se cose, el logo se llena, cuenta de 0 a 100
-   y el telón se abre. Dura poco: termina en cuanto la página cargó, con un
-   mínimo para que la animación se aprecie (MIN). */
+/* El progreso de carga anima la barra y se completa al cargar la página. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -13,8 +11,6 @@
   const MIN = reduce ? 450 : 1100;     // duración mínima visible (ms)
   const HOLD = reduce ? 0 : 140;       // pausa breve en 100 % antes de abrir el telón
   const MAX = 4500;                    // tope por si algo tarda
-  const num = ld.querySelector('.ld-num b');
-  const draws = ld.querySelectorAll('[data-ld-draw]');   // trazos del anillo
   const t0 = performance.now();
   let loaded = document.readyState === 'complete', done = false;
   if (!loaded) addEventListener('load', () => { loaded = true; });
@@ -24,9 +20,6 @@
 
   function paint(p) {
     ld.style.setProperty('--p', p.toFixed(4));
-    const off = (100 * (1 - p)).toFixed(2);
-    draws.forEach((el) => { el.style.strokeDashoffset = off; });
-    num.textContent = String(Math.round(p * 100)).padStart(3, '0');
   }
 
   function finish() {
