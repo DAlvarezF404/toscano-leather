@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Toscano Leather | Calzado y accesorios de cuero en Lima</title>
+  <meta name="description" content="Zapatos de vestir, botines, mocasines, bolsos y correas de cuero vacuno genuino. Tienda en Gamarra, Lima.">
+  <link rel="preload" as="image" href="img/logo-toscano.png" fetchpriority="high">
+  <link rel="preload" as="image" href="img/hero/oxford-048-negro-a.webp" fetchpriority="high">
+
+
+  <script>document.documentElement.classList.add('js','loading')</script>
+  <link rel="stylesheet" href="cargando.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portada.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="detalle.css">
+  <link rel="stylesheet" href="catalogo.css">
+  <link rel="stylesheet" href="secciones.css">
+  <link rel="stylesheet" href="flotante.css">
+  <link rel="stylesheet" href="chat.css">
+  <script src="portada.js" defer></script>
+  <script src="navbar.js" defer></script>
+  <script src="detalle.js" defer></script>
+  <script src="catalogo.js" defer></script>
+  <script src="cargando.js" defer></script>
+  <script src="secciones.js" defer></script>
+  <script src="flotante.js" defer></script>
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-label="Cargando Toscano Leather" aria-live="polite">
+    <i class="ld-panel ld-top"></i><i class="ld-panel ld-bot"></i>
+    <div class="ld-center">
+      <div class="ld-stage">
+        <!-- anillo de puntadas doradas: se "cose" a medida que avanza la carga -->
+        <svg class="ld-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <mask id="ld-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="220">
+              <path class="ld-mk" data-ld-draw pathLength="100" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
+            </mask>
+          </defs>
+          <circle class="ld-track" cx="100" cy="100" r="96"/>
+          <path class="ld-arc" data-ld-draw pathLength="100" d="M100 4a96 96 0 1 1 0 192a96 96 0 1 1 0-192"/>
+          <path class="ld-dots ld-dots-dim" pathLength="120" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
+          <path class="ld-dots ld-dots-lit" pathLength="120" mask="url(#ld-mask)" d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176"/>
+        </svg>
+        <span class="ld-needle" aria-hidden="true"><i></i></span>
+        <div class="ld-logo">
+          <div class="ld-mark">
+            <img class="ld-ghost" src="img/logo-toscano.png" alt="" width="686" height="555">
+            <img class="ld-fill" src="img/logo-toscano.png" alt="" width="686" height="555">
+            <img class="ld-glint" src="img/logo-toscano.png" alt="" width="686" height="555">
+          </div>
+        </div>
+      </div>
+      <p class="ld-num" aria-hidden="true"><b>000</b></p>
+    </div>
+  </div>
+
+
+  <!-- 1. CABECERA: barra flotante con animaciones (estilos en navbar.css, lógica en navbar.js) -->
+  <header class="cabecera" data-nav>
+    <div class="nav-bar">
+      <a class="logo" href="#inicio" aria-label="Toscano Leather, ir al inicio" style="--i:0">
+        <span class="logo-mark" aria-hidden="true"><img src="img/logo-marca.png" alt="" width="320" height="360" decoding="async"></span>
+        <span class="logo-txt"><span class="logo-name">Toscano</span><span class="logo-sub">Leather</span></span>
+      </a>
+
+      <nav class="menu" aria-label="Menú principal" data-menu>
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="#inicio" style="--i:1"><span class="roll"><span class="rt" data-t="Inicio">Inicio</span></span></a>
+        <a href="#categorias" style="--i:2"><span class="roll"><span class="rt" data-t="Categorías">Categorías</span></span></a>
+        <a href="#mas-vendido" style="--i:3"><span class="roll"><span class="rt" data-t="Lo más vendido">Lo más vendido</span></span></a>
+        <a href="#nosotros" style="--i:4"><span class="roll"><span class="rt" data-t="Nosotros">Nosotros</span></span></a>
+        <a href="#contacto" style="--i:5"><span class="roll"><span class="rt" data-t="Contacto">Contacto</span></span></a>
+      </nav>
+
+      <a class="btn btn-wa nav-cta" href="https://wa.me/51925755973" data-cta style="--i:6">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.1-1.9-.12a15 15 0 0 1-1.72-.64c-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.63-1.23-3.1 0-1.48.77-2.2 1.05-2.5.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.3-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
+        <span class="cta-long">Escríbenos</span><span class="cta-short">WhatsApp</span>
+      </a>
+
+      <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Abrir menú" data-burger style="--i:6">
+        <span class="bl bl1"></span><span class="bl bl2"></span>
+      </button>
+
+      <div class="nav-stitch" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="nav-drawer" id="nav-drawer" data-drawer aria-hidden="true" inert>
+      <nav class="drawer-nav" aria-label="Menú móvil">
+        <ol>
+          <li><a href="#inicio" style="--i:0"><span class="dn">01</span><span class="dm"><span class="dl">Inicio</span></span></a></li>
+          <li><a href="#categorias" style="--i:1"><span class="dn">02</span><span class="dm"><span class="dl">Categorías</span></span></a></li>
+          <li><a href="#mas-vendido" style="--i:2"><span class="dn">03</span><span class="dm"><span class="dl">Lo más vendido</span></span></a></li>
+          <li><a href="#nosotros" style="--i:3"><span class="dn">04</span><span class="dm"><span class="dl">Nosotros</span></span></a></li>
+          <li><a href="#contacto" style="--i:4"><span class="dn">05</span><span class="dm"><span class="dl">Contacto</span></span></a></li>
+        </ol>
+      </nav>
+      <div class="drawer-foot">
+        <a class="btn btn-wa" href="https://wa.me/51925755973">Escríbenos por WhatsApp</a>
+        <p>Gamarra, Lima · Cuero vacuno genuino</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. PORTADA: carrusel de modelos (estilos en portada.css, lógica en portada.js) -->
+    <section class="portada hero" id="inicio" data-hero aria-roledescription="carrusel" aria-label="Modelos Oxford destacados">
+      <div class="hero-stage">
+        <div class="hero-bgs" aria-hidden="true">
+        <div class="hero-bg b0 is-active"></div>
+        <div class="hero-bg b1"></div>
+        <div class="hero-bg b2"></div>
+        <div class="hero-bg b3"></div>
+        </div>
+        <div class="hero-scene">
+        <div class="slide m0 is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Oxford #048 Negro" style="--sx:69%;--sy:47%;--sw:min(52vw,880px,calc((100svh - 72px)*.95));--rot:-5deg;--ns:clamp(11rem,24vw,24rem);--dx:70%;--dy:50%;--ds:42vw;--fd:0s">
+          <div class="s-disc"></div>
+          <div class="s-num" aria-hidden="true"><span class="par"><span class="txt">048</span></span></div>
+          <div class="s-pos"><div class="s-par"><div class="s-enter">
+            <div class="s-floor" aria-hidden="true"><i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i></div>
+            <div class="s-shadow" aria-hidden="true"></div><div class="s-shadow s-shadow-2" aria-hidden="true"></div>
+            <div class="s-tilt"><div class="s-float"><div class="shoe-box">
+              <span class="view view-a" style="--w:90.9%"><img src="img/hero/oxford-048-negro-a.webp" alt="Zapato Oxford #048 Negro, de perfil" width="1272" height="776" decoding="async" fetchpriority="high"></span>
+              <span class="view view-b" style="--w:95.7%"><img src="img/hero/oxford-048-negro-b.webp" alt="" width="1340" height="708" decoding="async"></span>
+            </div></div></div>
+          </div></div></div>
+        </div>
+        <div class="slide m1" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Oxford #040 Cobre" aria-hidden="true" style="--sx:70%;--sy:52%;--sw:min(57vw,920px,calc((100svh - 72px)*1));--rot:4deg;--ns:clamp(11rem,24vw,24rem);--dx:68%;--dy:57%;--ds:47vw;--fd:-1.5s">
+          <div class="s-disc"></div>
+          <div class="s-num" aria-hidden="true"><span class="par"><span class="txt">040</span></span></div>
+          <div class="s-pos"><div class="s-par"><div class="s-enter">
+            <div class="s-floor" aria-hidden="true"><i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i></div>
+            <div class="s-shadow" aria-hidden="true"></div><div class="s-shadow s-shadow-2" aria-hidden="true"></div>
+            <div class="s-tilt"><div class="s-float"><div class="shoe-box">
+              <span class="view view-a" style="--w:88.3%"><img src="img/hero/oxford-040-cobre-a.webp" alt="Zapato Oxford #040 Cobre, de perfil" width="1236" height="848" decoding="async"></span>
+              <span class="view view-b" style="--w:90.0%"><img src="img/hero/oxford-040-cobre-b.webp" alt="" width="1260" height="728" decoding="async"></span>
+            </div></div></div>
+          </div></div></div>
+        </div>
+        <div class="slide m2" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Oxford #041 Marrón" aria-hidden="true" style="--sx:66%;--sy:43%;--sw:min(49vw,820px,calc((100svh - 72px)*.9));--rot:-9deg;--ns:clamp(11rem,24vw,24rem);--dx:61%;--dy:46%;--ds:37vw;--fd:-3s">
+          <div class="s-disc"></div>
+          <div class="s-num" aria-hidden="true"><span class="par"><span class="txt">041</span></span></div>
+          <div class="s-pos"><div class="s-par"><div class="s-enter">
+            <div class="s-floor" aria-hidden="true"><i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i></div>
+            <div class="s-shadow" aria-hidden="true"></div><div class="s-shadow s-shadow-2" aria-hidden="true"></div>
+            <div class="s-tilt"><div class="s-float"><div class="shoe-box">
+              <span class="view view-a" style="--w:92.6%"><img src="img/hero/oxford-041-marron-a.webp" alt="Zapato Oxford #041 Marrón, de perfil" width="1296" height="920" decoding="async"></span>
+              <span class="view view-b" style="--w:97.4%"><img src="img/hero/oxford-041-marron-b.webp" alt="" width="1364" height="756" decoding="async"></span>
+            </div></div></div>
+          </div></div></div>
+        </div>
+        <div class="slide m3" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Oxford #A14 Toffee" aria-hidden="true" style="--sx:71%;--sy:49%;--sw:min(53vw,880px,calc((100svh - 72px)*.95));--rot:7deg;--ns:clamp(11rem,24vw,24rem);--dx:72%;--dy:51%;--ds:44vw;--fd:-4.5s">
+          <div class="s-disc"></div>
+          <div class="s-num" aria-hidden="true"><span class="par"><span class="txt">A14</span></span></div>
+          <div class="s-pos"><div class="s-par"><div class="s-enter">
+            <div class="s-floor" aria-hidden="true"><i class="ring ring-1"></i><i class="ring ring-2"></i><i class="ring ring-3"></i></div>
+            <div class="s-shadow" aria-hidden="true"></div><div class="s-shadow s-shadow-2" aria-hidden="true"></div>
+            <div class="s-tilt"><div class="s-float"><div class="shoe-box">
+              <span class="view view-a" style="--w:91.1%"><img src="img/hero/oxford-a14-toffee-a.webp" alt="Zapato Oxford #A14 Toffee, de perfil" width="1276" height="804" decoding="async"></span>
+              <span class="view view-b" style="--w:93.1%"><img src="img/hero/oxford-a14-toffee-b.webp" alt="" width="1304" height="852" decoding="async"></span>
+            </div></div></div>
+          </div></div></div>
+        </div>
+        </div>
+
+        <div class="hero-ui">
+          <h1 class="hero-h1">Calzado y accesorios de cuero, hechos para durar</h1>
+
+          <div class="hero-info">
+            <p class="hero-pill"><span>Colección 2026</span><span class="pill-no">Nº <span data-f="code2">048</span></span></p>
+            <h2 class="hero-name" data-title aria-label="Oxford Negro"><span class="t-main" aria-hidden="true">Oxford</span><span class="t-sub" aria-hidden="true">Negro</span></h2>
+            <p class="hero-frase" data-f="frase">Negro de líneas limpias, hecho para la oficina y la noche.</p>
+            <dl class="hero-specs">
+              <div class="spec"><dt>Color</dt><dd><i class="sw" data-f="swatch" style="--sw-c:#161616"></i><span data-f="color">Negro</span></dd></div>
+              <div class="spec"><dt>Modelo</dt><dd><span>#<span data-f="code">048</span></span></dd></div>
+              <div class="spec"><dt>Tallas</dt><dd data-f="tallas">38 – 42</dd></div>
+            </dl>
+            <div class="hero-precio"><span class="precio-lbl">Precio</span><span class="precio-num" data-f="precio">S/ 150</span></div>
+            <div class="botones">
+              <a class="btn btn-oro btn-wapp" data-magnetic data-f="wa" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20el%20Oxford%20%23048%20Negro">
+                <span class="wapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.1-1.9-.12a15 15 0 0 1-1.72-.64c-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.63-1.23-3.1 0-1.48.77-2.2 1.05-2.5.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.3-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg></span>
+                <span class="wapp-txt">Pedir por WhatsApp</span>
+                <svg class="wapp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-borde btn-ghost" data-magnetic data-f="cat" href="#oxford-048" aria-haspopup="dialog" aria-controls="detalle">
+                <span>Ver detalles</span>
+                <svg class="ghost-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-bar">
+            <a class="hero-scroll" href="#categorias" aria-label="Ir al catálogo"><span>Descubre el catálogo</span><i aria-hidden="true"></i></a>
+            <div class="thumbs">
+          <button type="button" class="thumb" data-i="0" aria-current="true" aria-label="Ver Oxford #048 Negro"><img src="img/hero/oxford-048-negro-a.webp" alt="" width="1272" height="776" loading="lazy" decoding="async"><span class="th-txt"><span class="th-code">#048</span><span class="th-name">Negro</span></span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="thumb" data-i="1" aria-current="false" aria-label="Ver Oxford #040 Cobre"><img src="img/hero/oxford-040-cobre-a.webp" alt="" width="1236" height="848" loading="lazy" decoding="async"><span class="th-txt"><span class="th-code">#040</span><span class="th-name">Cobre</span></span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="thumb" data-i="2" aria-current="false" aria-label="Ver Oxford #041 Marrón"><img src="img/hero/oxford-041-marron-a.webp" alt="" width="1296" height="920" loading="lazy" decoding="async"><span class="th-txt"><span class="th-code">#041</span><span class="th-name">Marrón</span></span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="thumb" data-i="3" aria-current="false" aria-label="Ver Oxford #A14 Toffee"><img src="img/hero/oxford-a14-toffee-a.webp" alt="" width="1276" height="804" loading="lazy" decoding="async"><span class="th-txt"><span class="th-code">#A14</span><span class="th-name">Toffee</span></span><span class="bar" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-live></p>
+    </section>
+
+    <!-- 3. BARRA DE CONFIANZA -->
+<section class="confianza" aria-label="Nuestras garantías">
+      <div class="cf-pista">
+        <ul class="cf-grupo"><li><span class="cf-txt">Cuero vacuno genuino</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Más de 5 años de experiencia</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Tallas del 37 al 43</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Atención directa por WhatsApp</span><i class="cf-sep" aria-hidden="true"></i></li></ul>
+        <ul class="cf-grupo" aria-hidden="true"><li><span class="cf-txt">Cuero vacuno genuino</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Más de 5 años de experiencia</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Tallas del 37 al 43</span><i class="cf-sep" aria-hidden="true"></i></li><li><span class="cf-txt">Atención directa por WhatsApp</span><i class="cf-sep" aria-hidden="true"></i></li></ul>
+      </div>
+    </section>
+
+    <!-- 4. CATEGORÍAS (las fotos están en la carpeta img/categorias) -->
+    <section class="sec cat" id="categorias" data-reveal data-cat>
+      <div class="contenedor">
+        <header class="sec-head">
+          <p class="sec-kick"><span>Catálogo 2026</span></p>
+          <h2 class="sec-title" data-split>Nuestras categorías</h2>
+        </header>
+        <!-- Cada categoría es un enlace. Cambia el "#" por la página de esa categoría -->
+        <ul class="ct-grid">
+          <li class="ct" style="--i:0">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Zapatos%20de%20vestir">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/zapatos-de-vestir.jpg" alt="Zapatos de vestir de cuero" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">01</span><span class="ct-name">Zapatos de vestir</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:1">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Tallas%20grandes">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/tallas-grandes.jpg" alt="Botín negro en tallas grandes" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">02</span><span class="ct-name">Tallas grandes</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:2">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Zapatos%20en%20suela">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/zapatos-en-suela.jpg" alt="Zapatos de cuero en suela" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">03</span><span class="ct-name">Zapatos en suela</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:3">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Botines">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/botines.jpg" alt="Botines de cuero marrón" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">04</span><span class="ct-name">Botines</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:4">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Zapatillas">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/zapatillas.jpg" alt="Zapatillas blancas de cuero" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">05</span><span class="ct-name">Zapatillas</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:5">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Mocasines">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/mocasines.jpg" alt="Mocasines de charol negro" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">06</span><span class="ct-name">Mocasines</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:6">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Casuales%20y%20charolados">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/casuales-y-charolados.jpg" alt="Zapatos casuales de cuero color cobre" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">07</span><span class="ct-name">Casuales y charolados</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:7">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Calzado%20ni%C3%B1os">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/calzado-ninos.jpg" alt="Zapatos negros para niños" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">08</span><span class="ct-name">Calzado niños</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:8">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Calzado%20unisex">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/calzado-unisex.jpg" alt="Zapatillas unisex color verde agua" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">09</span><span class="ct-name">Calzado unisex</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:9">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Bolsos">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/bolsos.jpg" alt="Bolso de viaje de cuero marrón" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">10</span><span class="ct-name">Bolsos</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:10">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Correas%20hombre">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/correas-hombre.jpg" alt="Correa de cuero para hombre" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">11</span><span class="ct-name">Correas hombre</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+          <li class="ct" style="--i:11">
+            <a class="ct-link" href="seccion-en-proceso.html?c=Correas%20mujer">
+              <span class="ct-photo"><span class="ct-img"><img src="img/categorias/correas-mujer.jpg" alt="Correa dorada para mujer" width="340" height="340" loading="lazy"></span></span>
+              <span class="ct-cap"><span class="ct-no" aria-hidden="true">12</span><span class="ct-name">Correas mujer</span><span class="ct-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="cat-foot"><span>¿No ves tu modelo o tu talla?</span> <a href="https://wa.me/51925755973?text=Hola%2C%20quiero%20consultar%20por%20el%20cat%C3%A1logo">Escríbenos por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div class="cat-cursor" aria-hidden="true"><span>Ver</span></div>
+    </section>
+
+    <!-- 5. LO MÁS VENDIDO (los zapatos están en img/hero) -->
+    <section class="sec vend" id="mas-vendido" data-reveal>
+      <div class="contenedor">
+        <header class="sec-head">
+          <p class="sec-kick"><span>Lo más vendido</span></p>
+          <h2 class="sec-title" data-split>Los modelos que todos eligen</h2>
+        </header>
+        <!-- Para agregar un producto, copia uno de estos bloques <article> y cambia los datos -->
+        <div class="pv-grid">
+          <article class="pv" id="oxford-040" style="--i:0">
+            <div class="pv-top">
+              <span class="pv-code" aria-hidden="true">040</span>
+              <span class="pv-disc" aria-hidden="true"></span>
+              <div class="pv-shoe">
+                <img class="pv-a" src="img/hero/oxford-040-cobre-a.webp" alt="Zapato Oxford #040 color cobre" width="640" height="400" loading="lazy" decoding="async">
+                <img class="pv-b" src="img/hero/oxford-040-cobre-b.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <p class="pv-kick">Oxford · Nº 040</p>
+            <h3 class="pv-name">Oxford <em>Cobre</em></h3>
+            <p class="pv-meta"><span>Tallas 38 – 42</span><strong class="pv-price">S/ 140</strong></p>
+            <a class="pv-btn" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20el%20Oxford%20%23040%20Cobre"><span>Pedir por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="pv" id="oxford-048" style="--i:1">
+            <div class="pv-top">
+              <span class="pv-code" aria-hidden="true">048</span>
+              <span class="pv-disc" aria-hidden="true"></span>
+              <div class="pv-shoe">
+                <img class="pv-a" src="img/hero/oxford-048-negro-a.webp" alt="Zapato Oxford #048 color negro" width="640" height="400" loading="lazy" decoding="async">
+                <img class="pv-b" src="img/hero/oxford-048-negro-b.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <p class="pv-kick">Oxford · Nº 048</p>
+            <h3 class="pv-name">Oxford <em>Negro</em></h3>
+            <p class="pv-meta"><span>Tallas 38 – 42</span><strong class="pv-price">S/ 150</strong></p>
+            <a class="pv-btn" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20el%20Oxford%20%23048%20Negro"><span>Pedir por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="pv" id="oxford-041" style="--i:2">
+            <div class="pv-top">
+              <span class="pv-code" aria-hidden="true">041</span>
+              <span class="pv-disc" aria-hidden="true"></span>
+              <div class="pv-shoe">
+                <img class="pv-a" src="img/hero/oxford-041-marron-a.webp" alt="Zapato Oxford #041 color marrón" width="640" height="400" loading="lazy" decoding="async">
+                <img class="pv-b" src="img/hero/oxford-041-marron-b.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <p class="pv-kick">Oxford · Nº 041</p>
+            <h3 class="pv-name">Oxford <em>Marrón</em></h3>
+            <p class="pv-meta"><span>Tallas 38 – 42</span><strong class="pv-price">S/ 140</strong></p>
+            <a class="pv-btn" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20el%20Oxford%20%23041%20Marr%C3%B3n"><span>Pedir por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="pv" id="oxford-a14" style="--i:3">
+            <div class="pv-top">
+              <span class="pv-code" aria-hidden="true">A14</span>
+              <span class="pv-disc" aria-hidden="true"></span>
+              <div class="pv-shoe">
+                <img class="pv-a" src="img/hero/oxford-a14-toffee-a.webp" alt="Zapato Oxford #A14 color toffee" width="640" height="400" loading="lazy" decoding="async">
+                <img class="pv-b" src="img/hero/oxford-a14-toffee-b.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <p class="pv-kick">Oxford · Nº A14</p>
+            <h3 class="pv-name">Oxford <em>Toffee</em></h3>
+            <p class="pv-meta"><span>Tallas 38 – 43</span><strong class="pv-price">S/ 150</strong></p>
+            <a class="pv-btn" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20el%20Oxford%20%23A14%20Toffee"><span>Pedir por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+        <p class="sec-note">Atención directa por WhatsApp · Tallas 38 al 43</p>
+      </div>
+    </section>
+
+    <!-- 6. NOSOTROS (para cambiar la foto de fondo, reemplaza img/nosotros.jpg) -->
+    <section class="sec nos" id="nosotros" data-reveal>
+      <div class="nos-bg" data-parallax aria-hidden="false"><img src="img/nosotros.jpg" alt="Estantes de la tienda con zapatos y botines de cuero" width="1800" height="1142" loading="lazy"></div>
+      <div class="contenedor nos-in">
+        <header class="sec-head">
+          <p class="sec-kick"><span>Nosotros</span></p>
+          <h2 class="sec-title" data-split>Elegancia atemporal en cada paso</h2>
+        </header>
+        <p class="nos-lead">En Toscano llevamos más de 5 años acompañando tus pasos con calzado y accesorios de cuero vacuno genuino.</p>
+        <div class="nos-cols">
+          <p>Creemos en la elegancia atemporal, la calidad real y los detalles que transforman un look. Cada pieza está elaborada con dedicación, materiales premium y diseños pensados para durar y destacar.</p>
+          <p>Más que vender productos, ofrecemos estilo, autenticidad y confianza en cada compra. Tu estilo, nuestra pasión.</p>
+        </div>
+        <ul class="nos-boxes">
+          <li class="nb" style="--i:0">
+            <svg class="nb-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="11"/><circle cx="24" cy="19" r="6.5"/><path d="M17 28.5L13 44l11-5.5L35 44l-4-15.5"/></svg>
+            <p class="nb-t">Más de 5 años</p>
+            <p class="nb-s">acompañando tus pasos</p>
+          </li>
+          <li class="nb" style="--i:1">
+            <svg class="nb-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M24 11l9 3.6V22c0 6.4-3.6 10.8-9 13.4C18.6 32.8 15 28.4 15 22v-7.4z" stroke-dasharray="2.5 3"/></svg>
+            <p class="nb-t">Cuero vacuno genuino</p>
+            <p class="nb-s">calidad real, sin atajos</p>
+          </li>
+          <li class="nb" style="--i:2">
+            <svg class="nb-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8h22l9 12-20 24L4 20z"/><path d="M4 20h40M18 8l-5 12 11 24 11-24-5-12"/></svg>
+            <p class="nb-t">Hecho para durar</p>
+            <p class="nb-s">materiales premium y diseños que destacan</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. CONTACTO -->
+    <section class="sec con" id="contacto" data-reveal>
+      <span class="con-orbit" aria-hidden="true"></span>
+      <div class="contenedor con-grid">
+        <header class="con-head">
+          <p class="sec-kick sec-kick-l"><span>Contacto</span></p>
+          <h2 class="sec-title sec-title-l" data-split>Visítanos en Gamarra</h2>
+          <p class="con-sub">Pasa por la tienda o escríbenos: te respondemos directo, sin intermediarios.</p>
+          <a class="pv-btn pv-btn-lg" href="https://wa.me/51925755973"><span>Escríbenos por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </header>
+        <ul class="con-lista">
+          <li style="--i:0"><span class="cl-k">Tienda</span><span class="cl-v">Lima, Centro Comercial “El Rey de Gamarra”, 4.º piso, stand 447D</span></li>
+          <li style="--i:1"><span class="cl-k">Teléfono y WhatsApp</span><a class="cl-v" href="https://wa.me/51925755973">+51 925 755 973</a></li>
+          <li style="--i:2"><span class="cl-k">Instagram</span><a class="cl-v" href="https://instagram.com/toscanoleather" rel="noopener">@toscanoleather</a></li>
+          <li style="--i:3"><span class="cl-k">Facebook</span><a class="cl-v" href="https://facebook.com/toscanoleather" rel="noopener">toscanoleather</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. PIE DE PÁGINA -->
+<footer class="pie" data-reveal>
+    <div class="pie-word" aria-hidden="true" data-split>Toscano</div>
+    <p class="pie-tag">Toscano Leather – Puro cuero</p>
+    <nav class="pie-nav" aria-label="Pie de página">
+      <a href="#categorias">Categorías</a><a href="#mas-vendido">Lo más vendido</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </nav>
+    <p class="pie-copy">© 2026 Toscano Leather. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Botón flotante de chat (abre WhatsApp). Estilos en flotante.css, lógica en flotante.js -->
+  <a class="wa-flotante" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20consultar%20por%20el%20cat%C3%A1logo" rel="noopener" aria-label="Abrir el chat con el asistente" aria-haspopup="dialog" aria-controls="chat" data-chat>
+    <span class="chat-label" aria-hidden="true"><span class="cl-top">¿Buscas tu talla?</span><span class="cl-main">Chatea con nosotros</span></span>
+    <span class="chat-btn" aria-hidden="true">
+      <svg class="chat-ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4.2" stroke-linecap="round"/></svg>
+      <span class="chat-ripple"></span>
+      <svg class="chat-ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cb-bubble" d="M6 9.5A3.5 3.5 0 0 1 9.5 6h11A3.5 3.5 0 0 1 24 9.5v7a3.5 3.5 0 0 1-3.5 3.5H15l-5.2 4.4a.6.6 0 0 1-1-.46V20h-.3A3.5 3.5 0 0 1 6 16.5z"/>
+        <circle class="cb-dot d1" cx="11" cy="13" r="1.15" fill="currentColor" stroke="none"/>
+        <circle class="cb-dot d2" cx="15" cy="13" r="1.15" fill="currentColor" stroke="none"/>
+        <circle class="cb-dot d3" cx="19" cy="13" r="1.15" fill="currentColor" stroke="none"/>
+        <path class="cb-spark" d="M25.5 2.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>
+      </svg>
+      <i class="chat-on"></i>
+    </span>
+  </a>
+
+  <!-- DETALLE DEL MODELO: panel que empuja la página a la derecha (estilos en detalle.css, lógica en detalle.js) -->
+  <div class="detail-scrim" data-detail-scrim aria-hidden="true"></div>
+  <aside class="detail" id="detalle" data-detail data-m="0" role="dialog" aria-modal="true" aria-labelledby="det-title" aria-hidden="true" inert>
+    <div class="det-in">
+    <span class="det-seam" aria-hidden="true"></span>
+    <div class="det-top">
+      <span class="det-brand">Detalle del modelo</span>
+      <button type="button" class="det-close" data-detail-close aria-label="Cerrar detalle">
+        <span>Cerrar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="det-stage" aria-hidden="false">
+      <div class="det-disc" aria-hidden="true"></div>
+      <span class="det-num" aria-hidden="true" data-d="num">048</span>
+      <span class="det-shadow" aria-hidden="true"></span>
+      <span class="ds ds-a"><img data-d="imgA" alt="" width="640" height="400" decoding="async"></span>
+      <span class="ds ds-b"><img data-d="imgB" alt="" width="640" height="400" decoding="async"></span>
+    </div>
+
+    <div class="det-body">
+      <div class="det-main">
+      <p class="det-kicker rv" style="--i:0"><span>Colección 2026</span><span class="det-no">Nº <span data-d="code">048</span></span></p>
+      <h2 class="det-title" id="det-title"><span class="w" data-d="t1">Oxford</span> <em class="w" data-d="color">Negro</em></h2>
+      <p class="det-frase rv" data-d="frase" style="--i:2"></p>
+
+      <ul class="det-feats rv" style="--i:3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cuero vacuno genuino</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tallas <span data-d="rango">38 – 42</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atención directa por WhatsApp</li>
+      </ul>
+
+      <div class="det-size rv" style="--i:4">
+        <div class="ds-head"><span class="ds-lbl" id="det-size-lbl">Elige tu talla</span><span class="ds-hint" data-d="hint" aria-live="polite">Sin elegir</span></div>
+        <div class="ds-grid" role="radiogroup" aria-labelledby="det-size-lbl" data-d="tallas"></div>
+      </div>
+
+      </div>
+      <div class="det-buy rv" style="--i:5">
+        <div class="det-price"><span>Precio</span><strong data-d="precio">S/ 150</strong></div>
+        <a class="btn-wapp2" data-d="cta" href="https://wa.me/51925755973" aria-disabled="true">
+          <span class="wapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.1-1.9-.12a15 15 0 0 1-1.72-.64c-3.03-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.63-1.23-3.1 0-1.48.77-2.2 1.05-2.5.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.3-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg></span>
+          <span class="wapp-txt" data-d="ctatxt">Elige tu talla</span>
+          <svg class="wapp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+    </div>
+  </aside>
+
+  <!-- CHAT: panel a pantalla completa que empuja la página hacia la izquierda (estilos en chat.css, lógica en chat.js) -->
+  <div class="chat-scrim" data-chat-scrim aria-hidden="true"></div>
+  <aside class="chatp" id="chat" data-chatp role="dialog" aria-modal="true" aria-labelledby="chat-title" aria-hidden="true" inert>
+    <div class="cp-in">
+      <span class="cp-seam" aria-hidden="true"></span>
+      <div class="cp-top">
+        <span class="cp-brand">Asistente Toscano</span>
+        <div class="cp-actions">
+          <button type="button" class="cp-btn cp-reset" data-chat-reset aria-label="Reiniciar la conversación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.8h4.8"/></svg>
+            <span>Reiniciar</span>
+          </button>
+          <button type="button" class="cp-btn cp-close" data-chat-close aria-label="Cerrar el chat">
+            <span>Cerrar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cp-side">
+        <span class="cp-mono" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4.2" stroke-linecap="round"/></svg><b>T</b></span>
+        <p class="cp-kick rv" style="--i:0"><span>Chat en línea</span></p>
+        <h2 class="cp-title" id="chat-title" data-chat-title>Conversemos</h2>
+        <p class="cp-lead rv" style="--i:2">Soy el asistente de Toscano Leather. Te ayudo con modelos, tallas, precios y ubicación, y si lo prefieres te paso con una persona por WhatsApp.</p>
+        <ul class="cp-facts rv" style="--i:3">
+          <li><span>Cuero vacuno genuino</span></li>
+          <li><span>Más de 5 años de experiencia</span></li>
+          <li><span>Tallas del 37 al 43</span></li>
+        </ul>
+        <a class="cp-human rv" style="--i:4" href="https://wa.me/51925755973" target="_blank" rel="noopener"><span>Prefiero hablar con una persona</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="cp-main">
+        <div class="cp-log" data-chat-log role="log" aria-live="polite" aria-label="Conversación" tabindex="0"></div>
+        <div class="cp-chips" data-chat-chips aria-label="Respuestas sugeridas"></div>
+        <form class="cp-form" data-chat-form autocomplete="off">
+          <label class="sr-only" for="chat-input">Escribe tu mensaje</label>
+          <input id="chat-input" data-chat-input type="text" placeholder="Escribe tu consulta…" maxlength="300" enterkeyhint="send">
+          <button type="submit" class="cp-send" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+</body>
+</html>

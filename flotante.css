@@ -1,0 +1,99 @@
+/* =====================================================================
+   BOTÓN FLOTANTE DE CHAT
+   - Medallón oscuro con burbuja de chat, tres puntos que "escriben" y un destello
+   - Anillo punteado (costura dorada) que gira
+   - Escritorio: al pasar el cursor se despliega la etiqueta y el medallón se invierte
+   - Celular: tamaño adaptado, saludo inicial y animación al presionar (onda + rebote)
+   ===================================================================== */
+.wa-flotante {
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --size: 62px;
+  position: fixed; right: max(1.1rem, env(safe-area-inset-right)); bottom: max(1.1rem, env(safe-area-inset-bottom)); z-index: 20;
+  display: flex; align-items: center; gap: .9rem; height: var(--size); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  text-decoration: none; color: var(--crema); -webkit-tap-highlight-color: transparent;
+  transition: opacity .35s, transform .6s var(--ease), box-shadow .4s;
+}
+
+/* ---------- Etiqueta que se despliega ---------- */
+.chat-label {
+  display: grid; gap: .22rem; padding: .7rem 1.1rem .7rem 1.2rem; white-space: nowrap; text-align: left;
+  background: rgba(34, 15, 7, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(196, 144, 47, .45), 0 18px 30px -18px rgba(0, 0, 0, .8);
+  clip-path: inset(0 0 0 100%); opacity: 0; transform: translateX(14px);
+  transition: clip-path .7s var(--ease), opacity .4s, transform .7s var(--ease);
+}
+.cl-top { font-family: var(--fuente-titulo); font-style: italic; font-size: .95rem; line-height: 1; color: var(--oro-claro); }
+.cl-main { font-size: .64rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
+.wa-flotante:hover .chat-label, .wa-flotante:focus-visible .chat-label, .wa-flotante.is-hint .chat-label { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+
+/* ---------- Medallón ---------- */
+.chat-btn {
+  position: relative; flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; isolation: isolate;
+  background: radial-gradient(120% 120% at 30% 20%, #4a2615, #26110a 70%);
+  box-shadow: inset 0 0 0 1px rgba(196, 144, 47, .55), 0 16px 30px -12px rgba(0, 0, 0, .75);
+  transition: transform .7s var(--ease), background .5s, box-shadow .5s, color .5s;
+  color: var(--crema);
+}
+.chat-btn::before { /* relleno crema que sube al pasar el cursor */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--crema);
+  clip-path: circle(0% at 50% 100%); transition: clip-path .7s var(--ease);
+}
+.wa-flotante:hover .chat-btn, .wa-flotante:focus-visible .chat-btn { color: #2a1209; transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--crema), 0 22px 34px -14px rgba(0, 0, 0, .8); }
+.wa-flotante:hover .chat-btn::before, .wa-flotante:focus-visible .chat-btn::before { clip-path: circle(75% at 50% 100%); }
+.wa-flotante:focus-visible { outline: none; }
+.wa-flotante:focus-visible .chat-btn { outline: 2px solid var(--oro-claro); outline-offset: 5px; }
+
+/* anillo punteado exterior */
+.chat-ring { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); color: var(--oro-claro); opacity: .75; animation: chat-spin 40s linear infinite; transition: opacity .4s; pointer-events: none; }
+.wa-flotante:hover .chat-ring, .wa-flotante:focus-visible .chat-ring { animation-duration: 7s; opacity: 1; }
+@keyframes chat-spin { to { transform: rotate(360deg); } }
+
+/* icono */
+.chat-ico { width: 30px; height: 30px; overflow: visible; transition: transform .7s var(--ease); }
+.wa-flotante:hover .chat-ico, .wa-flotante:focus-visible .chat-ico { transform: rotate(-8deg) scale(1.08); }
+.cb-dot { transform-box: fill-box; transform-origin: center; animation: chat-type 5.5s ease-in-out infinite; }
+.cb-dot.d2 { animation-delay: .14s; } .cb-dot.d3 { animation-delay: .28s; }
+.wa-flotante:hover .cb-dot, .wa-flotante:focus-visible .cb-dot { animation: chat-type-fast 1s ease-in-out infinite; }
+.wa-flotante:hover .cb-dot.d2 { animation-delay: .15s; } .wa-flotante:hover .cb-dot.d3 { animation-delay: .3s; }
+@keyframes chat-type { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-2.6px); } 84% { transform: none; } }
+@keyframes chat-type-fast { 0%, 60%, 100% { transform: none; opacity: .6; } 30% { transform: translateY(-3px) scale(1.2); opacity: 1; } }
+.cb-spark { transform-box: fill-box; transform-origin: center; color: var(--oro-claro); animation: chat-spark 5.5s ease-in-out infinite; }
+.wa-flotante:hover .cb-spark { color: #9b6414; animation: chat-spark-fast 1.8s ease-in-out infinite; }
+@keyframes chat-spark { 0%, 62%, 100% { transform: scale(1) rotate(0); } 72% { transform: scale(1.5) rotate(90deg); } 82% { transform: scale(1) rotate(180deg); } }
+@keyframes chat-spark-fast { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.4) rotate(180deg); } }
+
+/* punto "en línea" */
+.chat-on { position: absolute; right: 3px; top: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 0 2px #26110a; }
+.chat-on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--oro-claro); animation: chat-ping 2.8s ease-out infinite; }
+@keyframes chat-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+
+/* onda al presionar */
+.chat-ripple { position: absolute; inset: 0; z-index: -1; border-radius: 50%; border: 1.5px solid var(--oro-claro); opacity: 0; pointer-events: none; }
+.wa-flotante.is-press .chat-ripple { animation: chat-ripple .9s var(--ease); }
+@keyframes chat-ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+.chat-btn:active, .wa-flotante:active .chat-btn { transform: scale(.9); transition-duration: .12s; }
+.wa-flotante.is-pop .chat-ico { animation: chat-pop .7s var(--ease); }
+@keyframes chat-pop { 0% { transform: scale(1); } 30% { transform: scale(.78) rotate(-12deg); } 65% { transform: scale(1.18) rotate(6deg); } 100% { transform: none; } }
+
+/* entrada al cargar la página */
+.js .chat-btn { animation: chat-in 1.2s var(--ease) 1.2s backwards; }
+@keyframes chat-in { from { opacity: 0; transform: scale(.2) rotate(-90deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .wa-flotante { --size: 56px; right: max(.9rem, env(safe-area-inset-right)); bottom: max(.9rem, env(safe-area-inset-bottom)); gap: .6rem; }
+  .chat-ico { width: 27px; height: 27px; }
+  .chat-label { padding: .6rem .9rem; max-width: calc(100vw - 6.4rem); }
+  .cl-main { letter-spacing: .2em; }
+}
+@media (hover: none) {
+  .wa-flotante:hover .chat-label { clip-path: inset(0 0 0 100%); opacity: 0; transform: translateX(14px); }
+  .wa-flotante.is-hint .chat-label { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+  .wa-flotante:hover .chat-btn::before { clip-path: circle(0% at 50% 100%); }
+  .wa-flotante:hover .chat-btn { color: var(--crema); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-ring, .cb-dot, .cb-spark, .chat-on::after, .js .chat-btn, .wa-flotante.is-press .chat-ripple, .wa-flotante.is-pop .chat-ico { animation: none !important; }
+  .chat-label, .chat-btn, .chat-btn::before, .chat-ico { transition-duration: .01s !important; }
+}

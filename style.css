@@ -1,0 +1,144 @@
+/* ===== COLORES Y TIPOGRAFÍA (cámbialos aquí y se actualizan en toda la web) ===== */
+:root {
+  --marron: #44220f;
+  --marron-medio: #5a3220;
+  --oro: #9b6414;
+  --oro-claro: #c4902f;
+  --crema: #f3ece3;
+  --blanco: #ffffff;
+  --verde-wa: #1f9d55;
+  --fuente-titulo: Georgia, "Times New Roman", serif;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: hidden; scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--blanco);
+  background: var(--marron);
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulo); line-height: 1.2; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.1rem; }
+p  { margin: 0 0 1em; max-width: 65ch; }
+a  { color: inherit; }
+
+.contenedor { width: min(1100px, 92%); margin-inline: auto; }
+
+:focus-visible { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+
+/* ===== BOTONES ===== */
+.btn {
+  display: inline-block;
+  padding: 0.7em 1.4em;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.btn-oro   { background: var(--oro); color: var(--blanco); }
+.btn-oro:hover { background: var(--oro-claro); }
+.btn-borde { border-color: var(--blanco); color: var(--blanco); }
+.btn-borde:hover { background: var(--blanco); color: var(--marron); }
+.btn-wa    { background: var(--verde-wa); color: var(--blanco); }
+.btn-wa:hover { filter: brightness(1.1); }
+
+/* ===== FOTOS (marcos de las imágenes) ===== */
+.foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--marron-medio);
+  color: var(--crema);
+  font-size: 0.9rem;
+  text-align: center;
+  overflow: hidden;
+}
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== 1. CABECERA: ver navbar.css ===== */
+
+/* ===== 2. PORTADA: ver portada.css ===== */
+.botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+
+/* ===== 3. BARRA DE CONFIANZA ===== */
+.confianza {
+  --cf-dur: 38s;
+  position: relative; overflow: hidden; isolation: isolate; color: var(--crema);
+  background:
+    radial-gradient(40% 220% at 50% 50%, rgba(155, 100, 20, .28), transparent 70%),
+    linear-gradient(180deg, #2a1209, #381b0d 50%, #2a1209);
+  border-block: 1px solid rgba(196, 144, 47, .35);
+}
+/* costuras doradas arriba y abajo */
+.confianza::before, .confianza::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(196, 144, 47, .75) 0 9px, transparent 9px 17px);
+}
+.confianza::before { top: 9px; } .confianza::after { bottom: 9px; }
+/* bordes que se desvanecen */
+.cf-pista {
+  display: flex; width: max-content; padding-block: 2.3rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  animation: cf-marcha var(--cf-dur) linear infinite;
+}
+.confianza:hover .cf-pista, .confianza:focus-within .cf-pista { animation-play-state: paused; }
+.cf-grupo { display: flex; flex: none; justify-content: space-around; min-width: 100vw; margin: 0; padding: 0; list-style: none; }
+.cf-grupo li { display: flex; align-items: center; flex: none; gap: .85rem; white-space: nowrap; }
+.cf-txt {
+  font-family: var(--fuente-titulo); font-style: italic; font-weight: 400; font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  letter-spacing: .02em; color: var(--crema); transition: color .3s;
+}
+.cf-grupo li:hover .cf-txt { color: var(--oro-claro); }
+/* rombo de cuero entre cada mensaje */
+.cf-sep { flex: none; width: 8px; height: 8px; margin-inline: clamp(1.6rem, 3.4vw, 3.4rem); transform: rotate(45deg); background: var(--oro-claro); opacity: .7; }
+@keyframes cf-marcha { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 600px) { .cf-pista { padding-block: 1.9rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .cf-pista { animation: none; width: auto; flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .cf-grupo[aria-hidden="true"] { display: none; }
+  .cf-grupo { flex-wrap: wrap; justify-content: center; row-gap: .8rem; }
+  .cf-sep:last-child { display: none; }
+}
+
+/* ===== SECCIONES EN GENERAL ===== */
+.seccion { padding: 4rem 0; }
+.seccion-oscura { background: var(--marron-medio); }
+
+/* ===== 4. CATEGORÍAS ===== */
+.categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem 1.2rem;
+  margin-top: 2rem;
+}
+.categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+.foto-redonda { width: 100%; max-width: 170px; aspect-ratio: 1; border-radius: 50%; }
+.categoria:hover .foto-redonda { outline: 3px solid var(--oro-claro); }
+
+/* ===== 5–8. LO MÁS VENDIDO, NOSOTROS, CONTACTO Y PIE: ver secciones.css ===== */
+
+/* ===== BOTÓN FLOTANTE DE WHATSAPP: ver detalle.css ===== */
+
+/* ===== CELULAR Y TABLET ===== */
+@media (max-width: 760px) {
+  .seccion { padding: 3rem 0; }
+}

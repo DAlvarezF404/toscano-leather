@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sección en proceso · Toscano Leather</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { --marron:#44220f; --oro-claro:#c4902f; --crema:#f3ece3; --ease:cubic-bezier(.16,1,.3,1); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.4rem calc(2rem + env(safe-area-inset-bottom)); text-align: center; overflow-x: hidden;
+      color: var(--crema); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #6a3a1c, transparent 60%), radial-gradient(ellipse at 50% 110%, rgba(196,144,47,.2), transparent 55%), #3a1b0b; }
+    .frame { position: fixed; inset: clamp(.7rem, 2vw, 1.4rem); border: 1px dashed rgba(196,144,47,.4); pointer-events: none; animation: fade 1.6s .2s both; }
+    main { position: relative; display: grid; justify-items: center; gap: 1.4rem; max-width: 40rem; }
+    .logo { width: min(34vw, 120px); height: auto; animation: up 1.2s var(--ease) both; }
+    .kick { margin: 0; display: inline-flex; align-items: center; gap: 1rem; font-size: .68rem; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: var(--oro-claro); animation: up 1.2s .15s var(--ease) both; }
+    .kick::before, .kick::after { content: ""; width: 2.6rem; height: 1px; background: var(--oro-claro); }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.06; letter-spacing: -.01em; font-size: clamp(2.3rem, 8vw, 4.4rem); animation: up 1.3s .3s var(--ease) both; }
+    h1 em { color: var(--oro-claro); }
+    .cat { margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: rgba(243,236,227,.75); animation: up 1.2s .45s var(--ease) both; }
+    .cat:empty { display: none; }
+    p.txt { margin: 0; max-width: 30rem; line-height: 1.7; color: rgba(243,236,227,.72); animation: up 1.2s .55s var(--ease) both; }
+    .bar { width: min(15rem, 60vw); height: 1px; background: rgba(243,236,227,.18); position: relative; overflow: hidden; animation: up 1.2s .65s var(--ease) both; }
+    .bar i { position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--oro-claro), transparent); animation: slide 2.4s ease-in-out infinite; }
+    .acts { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; animation: up 1.2s .75s var(--ease) both; }
+    .btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: .8rem; padding: 1rem 1.5rem; min-height: 3rem; text-decoration: none; color: var(--crema);
+      border: 1px solid rgba(243,236,227,.55); font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; transition: color .5s, border-color .4s; }
+    .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--crema); transform: translateY(101%); transition: transform .6s cubic-bezier(.76,0,.2,1); }
+    .btn:hover, .btn:focus-visible, .btn:active { color: var(--marron); border-color: var(--crema); outline: none; }
+    .btn:hover::before, .btn:focus-visible::before, .btn:active::before { transform: none; }
+    .btn svg { width: 1.05rem; height: 1.05rem; transition: transform .5s var(--ease); }
+    .btn:hover svg { transform: translateX(-5px); }
+    .btn.wa:hover svg { transform: translateX(5px); }
+    @keyframes up { from { opacity: 0; transform: translateY(18px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slide { from { left: -40%; } to { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <i class="frame" aria-hidden="true"></i>
+  <main>
+    <img class="logo" src="img/logo-marca.png" alt="Toscano Leather" width="320" height="360">
+    
+    <h1>Aún estoy trabajando<br>en esta <em>sección</em></h1>
+    <p class="cat" id="cat"></p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <div class="acts">
+      <a class="btn" href="index.html#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver al catálogo</a>
+      <a class="btn wa" id="wa" href="https://wa.me/51925755973?text=Hola%2C%20quiero%20consultar%20por%20el%20cat%C3%A1logo">Escríbenos por WhatsApp<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var c = new URLSearchParams(location.search).get('c');
+      if (!c) return;
+      c = c.slice(0, 60);
+      document.getElementById('cat').textContent = c;
+      document.title = c + ' · Sección en proceso · Toscano Leather';
+      document.getElementById('wa').href = 'https://wa.me/51925755973?text=' + encodeURIComponent('Hola, quiero consultar por la categoría: ' + c);
+    })();
+  </script>
+</body>
+</html>

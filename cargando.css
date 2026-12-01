@@ -1,0 +1,77 @@
+/* =====================================================================
+   PANTALLA DE CARGA – rápida y elegante (≈1,1 s)
+   Un anillo de puntadas doradas se va "cosiendo" alrededor del logo mientras
+   este se llena de abajo hacia arriba; un destello dorado cruza el logo una
+   sola vez y, al terminar, el telón se abre en dos.
+   Para cambiar la duración: MIN en cargando.js.
+   ===================================================================== */
+html.loading { overflow: hidden; }
+/* mientras carga, todo lo de la web espera en su primer fotograma */
+html.loading body > :not(.loader), html.loading body > :not(.loader) *, html.loading body > :not(.loader) *::before, html.loading body > :not(.loader) *::after { animation-play-state: paused !important; }
+
+.loader { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; color: var(--crema, #f3ece3); overflow: hidden; --p: 0; }
+
+/* resplandor suave detrás del logo */
+.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(196, 144, 47, .12), transparent 52%); transition: opacity .35s ease; }
+
+/* telón: dos mitades que se abren hacia arriba y hacia abajo */
+.ld-panel { position: absolute; left: 0; right: 0; height: 50.2%; background: #3a1b0b; transition: transform .8s cubic-bezier(.76, 0, .2, 1); will-change: transform; }
+.ld-panel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(196, 144, 47, .14), transparent 60%); }
+.ld-top { top: 0; } .ld-bot { bottom: 0; }
+.ld-bot::before { background: radial-gradient(ellipse at 50% 0%, rgba(196, 144, 47, .14), transparent 60%); }
+.ld-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(215, 168, 80, .55), transparent); }
+
+.ld-center { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(.9rem, 3svh, 1.5rem); transition: opacity .38s ease, transform .75s cubic-bezier(.65, 0, .2, 1), filter .38s ease; }
+
+/* escenario cuadrado: anillo + aguja + logo */
+.ld-stage { position: relative; width: min(66vw, 300px, 46svh); aspect-ratio: 1; }
+
+.ld-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: ld-ring-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+.ld-ring path, .ld-ring circle { fill: none; }
+.ld-track { stroke: rgba(215, 168, 80, .16); stroke-width: .6; }
+.ld-arc { stroke: #d7a850; stroke-width: .9; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.ld-dots { stroke-linecap: round; stroke-dasharray: .01 1; }          /* 120 puntadas parejas */
+.ld-dots-dim { stroke: rgba(215, 168, 80, .3); stroke-width: 1.5; }
+.ld-dots-lit { stroke: #f2d38f; stroke-width: 1.9; }
+.ld-mk { stroke: #fff; stroke-width: 10; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+
+/* la "aguja": un punto de luz que recorre el anillo */
+.ld-needle { position: absolute; inset: 0; transform: rotate(calc(var(--p) * 360deg)); pointer-events: none; animation: ld-ring-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+.ld-needle i { position: absolute; left: 50%; top: 2%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #ffe3a3; box-shadow: 0 0 10px 2px rgba(255, 205, 110, .85), 0 0 24px 6px rgba(215, 168, 80, .45); opacity: calc((1 - var(--p)) * 14); }
+
+/* logo */
+.ld-logo { position: absolute; inset: 0; display: grid; place-items: center; }
+.ld-mark { position: relative; width: 62%; aspect-ratio: 686 / 555; animation: ld-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+.ld-mark img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ld-ghost { opacity: .14; }
+.ld-fill { clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0); filter: drop-shadow(0 0 16px rgba(215, 168, 80, .22)); }
+/* destello dorado que cruza el logo una sola vez */
+.ld-glint { filter: brightness(.72) sepia(1) saturate(2.4) drop-shadow(0 0 8px rgba(255, 200, 90, .7)); clip-path: polygon(-48% 0, -32% 0, -44% 100%, -60% 100%); animation: ld-glint .55s .55s cubic-bezier(.4, 0, .2, 1) both; }
+/* línea dorada que sube junto con el llenado y se apaga al completarse */
+.ld-mark::after { content: ""; position: absolute; left: -6%; right: -6%; height: 1px; top: calc((1 - var(--p)) * 100%); background: linear-gradient(90deg, transparent, #d7a850, transparent); opacity: calc((1 - var(--p)) * 12); box-shadow: 0 0 12px rgba(215, 168, 80, .8); }
+
+.ld-num { margin: 0; font-family: var(--fuente-titulo, Georgia, serif); font-size: .9rem; font-style: italic; letter-spacing: .3em; text-indent: .3em; color: rgba(243, 236, 227, .72); font-variant-numeric: tabular-nums; animation: ld-in .5s .2s both; }
+.ld-num b { font-weight: 400; }
+
+@keyframes ld-in { from { opacity: 0; transform: translateY(10px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ld-ring-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ld-glint {
+  from { clip-path: polygon(-48% 0, -32% 0, -44% 100%, -60% 100%); }
+  to   { clip-path: polygon(148% 0, 164% 0, 152% 100%, 136% 100%); }
+}
+
+/* salida: el contenido se desvanece y el telón se abre */
+.loader.is-out::before { opacity: 0; }
+.loader.is-out .ld-center { opacity: 0; transform: scale(1.07); filter: blur(6px); }
+.loader.is-out .ld-top { transform: translateY(-101%); transition-delay: .12s; }
+.loader.is-out .ld-bot { transform: translateY(101%); transition-delay: .12s; }
+.loader.is-gone { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader * { animation: none !important; }
+  .ld-glint, .ld-needle { display: none; }
+  .ld-panel, .ld-center { transition-duration: .3s; transition-delay: 0s !important; }
+  .loader.is-out .ld-top, .loader.is-out .ld-bot { transform: none; opacity: 0; }
+  .ld-panel { transition-property: opacity; }
+}
+@media (max-width: 480px) { .ld-num { font-size: .82rem; } }
